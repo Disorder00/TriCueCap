@@ -83,5 +83,6 @@ class Captioner(nn.Module):
         return model.to(device).eval()
 
     def prefix(self, visual, memory, hard_tokens):
+        """Join the visual prefix, projected memory (A), and entity prompt (B)."""
         hard = self.gpt.get_input_embeddings()(hard_tokens)
         return torch.cat((self.mapping_network(visual), self.memory_projection(memory), hard), dim=1)

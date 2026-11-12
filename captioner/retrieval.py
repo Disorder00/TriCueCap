@@ -1,4 +1,4 @@
-"""Caption-bank projection and frequency-based entity prompts."""
+"""Caption Memory Projection (A) and Frequency-Filtered Entity Prompt (B)."""
 
 from collections import Counter
 
@@ -18,6 +18,7 @@ class CaptionBank:
         self.text = text_features
 
     def retrieve(self, image_queries, neighbors=9, temperature=.01):
+        """Select projected caption memory and retrieve neighbors for entity counting."""
         query = normalize(image_queries.float(), dim=-1)
         distribution = (query @ self.support.T / temperature).softmax(dim=-1)
         projected = normalize(distribution @ self.support, dim=-1)
@@ -36,4 +37,5 @@ def entity_prompt(captions, minimum_frequency):
 
 
 def prompt_text(entities):
+    """Format the selected entities as the hard prompt for module B."""
     return 'There are ' + (', '.join(entities) if entities else 'something') + ' in image.'

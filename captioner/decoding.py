@@ -1,4 +1,4 @@
-"""Image-text guidance during GPT-2 beam search."""
+"""Image–Text Guided Decoding (C) for GPT-2 beam search."""
 
 import clip
 import torch
