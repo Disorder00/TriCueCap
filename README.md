@@ -40,7 +40,3 @@ Each output line is a JSON object containing the image path, the generated capti
 The benchmark runs used cached image and caption features. The COCO main result used IFCap's released entity counts. The command above recomputes retrieval and entity counts from images and training captions, so exact benchmark reproduction requires the archived evaluation inputs and the original checkpoint.
 
 See [benchmark reproduction](docs/REPRODUCTION.md) for dataset sources, checkpoint names, training commands, evaluation commands, and the expected scores.
-
-## Acknowledgments
-
-The visual mapper supports [ViECap](https://github.com/FeiElysia/ViECap) checkpoints. Caption-memory projection draws on [DeCap](https://github.com/dhg-wei/DeCap), the entity frequency rule comes from [IFCap](https://aclanthology.org/2024.emnlp-main.1153/), and image–text scoring during decoding draws on ITs from [MeaCap](https://openaccess.thecvf.com/content/CVPR2024/html/Zeng_MeaCap_Memory-Augmented_Zero-shot_Image_Captioning_CVPR_2024_paper.html). The encoders use [OpenAI CLIP](https://github.com/openai/CLIP).
