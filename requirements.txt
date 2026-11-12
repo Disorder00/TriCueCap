@@ -1,0 +1,6 @@
+torch==2.4.0
+torchvision==0.19.0
+transformers==4.28.1
+nltk==3.10.4
+Pillow
+git+https://github.com/openai/CLIP.git
