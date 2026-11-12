@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from string import punctuation
 
 import clip
 import torch
@@ -26,10 +27,25 @@ def encode_text(encoder, captions, device):
 @torch.inference_mode()
 def build_bank(args):
     captions = json.loads(args.captions.read_text(encoding='utf-8'))
+    if args.karpathy:
+        splits = {'train', 'restval'} if args.include_restval else {'train'}
+        captions = [sentence['raw'] for image in captions['images'] if image['split'] in splits
+                    for sentence in image['sentences']]
+    elif isinstance(captions, dict):
+        captions = [caption for group in captions.values() for caption in group]
     if not isinstance(captions, list) or len(captions) < 9 or not all(
         isinstance(caption, str) and caption.strip() for caption in captions
     ):
         raise ValueError('Expected a JSON list with at least nine training captions')
+    if args.normalize_captions:
+        normalized = []
+        for caption in captions:
+            text = caption.strip()
+            if text.isupper():
+                text = text.lower()
+            text = text[0].upper() + text[1:]
+            normalized.append(text if text[-1] in punctuation else text + '.')
+        captions = normalized
     search, _ = clip.load(args.search_encoder, device=args.device)
     visual, _ = clip.load(args.visual_encoder, device=args.device)
     torch.save({'captions': captions,
@@ -66,6 +82,9 @@ def main():
     build = subcommands.add_parser('build-bank')
     build.add_argument('--captions', type=Path, required=True)
     build.add_argument('--output', type=Path, required=True)
+    build.add_argument('--karpathy', action='store_true', help='Read the training split of a Karpathy annotation JSON')
+    build.add_argument('--include-restval', action='store_true', help='Include COCO restval with --karpathy')
+    build.add_argument('--normalize-captions', action='store_true')
     build.set_defaults(run=build_bank)
     caption = subcommands.add_parser('caption')
     caption.add_argument('--checkpoint', type=Path, required=True)

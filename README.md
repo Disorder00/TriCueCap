@@ -1,6 +1,6 @@
 # TriCueCap
 
-This repository contains the inference implementation for the complete image captioner. It combines a CLIP-to-GPT-2 visual prefix, five projected caption-memory tokens, a frequency-filtered entity prompt, and image–text scoring during beam search.
+TriCueCap combines a CLIP-to-GPT-2 visual prefix, five projected caption-memory tokens, a frequency-filtered entity prompt, and image–text scoring during beam search.
 
 | File | Role |
 |---|---|
@@ -8,6 +8,8 @@ This repository contains the inference implementation for the complete image cap
 | `captioner/retrieval.py` | Caption-bank projection and entity frequency filtering |
 | `captioner/decoding.py` | CLIP-guided beam search |
 | `captioner/__main__.py` | Caption-bank construction and image captioning |
+| `captioner/train.py` | Caption-only training for the complete architecture |
+| `captioner/evaluate.py` | Batch generation from prepared benchmark inputs and COCO-format metrics |
 
 ## Setup
 
@@ -30,6 +32,8 @@ python -m captioner caption --checkpoint checkpoint.pt --bank bank.pt image.jpg
 Each output line is a JSON object containing the image path, the generated caption, and the retained prompt entities. The defaults use nine neighbors and a frequency threshold of five for COCO. To use the Flickr30k configuration, pass `--neighbors 7 --threshold 3`. Use `--search-encoder`, `--visual-encoder`, and `--tokenizer` to supply local assets for an offline run.
 
 The benchmark runs used cached image and caption features. The COCO main result used IFCap's released entity counts. The command above recomputes retrieval and entity counts from images and training captions, so exact benchmark reproduction requires the archived evaluation inputs and the original checkpoint.
+
+See [benchmark reproduction](docs/REPRODUCTION.md) for dataset sources, checkpoint names, training commands, evaluation commands, and the expected scores.
 
 ## Method references
 
