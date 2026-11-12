@@ -4,9 +4,9 @@ TriCueCap combines three modules with a CLIP-to-GPT-2 visual prefix. The modules
 
 | Module | Role in TriCueCap |
 |---|---|
-| **A · Caption Memory Projection** | Projects the image query into the caption memory, selects five caption embeddings, and maps them to GPT-2 soft prompt tokens. |
-| **B · Frequency-Filtered Entity Prompt** | Counts nouns across retrieved captions and formats those meeting the frequency threshold into a single hard prompt. |
-| **C · Image–Text Guided Decoding** | Combines GPT-2 sequence scores with CLIP image–text similarity to rank candidate continuations during beam search. |
+| **Caption Memory Projection** | Projects the image query into the caption memory, selects five caption embeddings, and maps them to GPT-2 soft prompt tokens. |
+| **Frequency-Filtered Entity Prompt** | Counts nouns across retrieved captions and formats those meeting the frequency threshold into a single hard prompt. |
+| **Image–Text Guided Decoding** | Combines GPT-2 sequence scores with CLIP image–text similarity to rank candidate continuations during beam search. |
 
 | File | Role |
 |---|---|
