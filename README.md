@@ -1,6 +1,12 @@
 # TriCueCap
 
-TriCueCap combines a CLIP-to-GPT-2 visual prefix, five projected caption-memory tokens, a frequency-filtered entity prompt, and image–text scoring during beam search.
+TriCueCap combines three modules with a CLIP-to-GPT-2 visual prefix. The modules provide caption-level context, explicit entity cues, and visual feedback during generation.
+
+| Module | Role in TriCueCap |
+|---|---|
+| **A · Caption Memory Projection** | Projects the image query into the caption memory, selects five caption embeddings, and maps them to GPT-2 soft prompt tokens. |
+| **B · Frequency-Filtered Entity Prompt** | Counts nouns across retrieved captions and formats those meeting the frequency threshold into a single hard prompt. |
+| **C · Image–Text Guided Decoding** | Combines GPT-2 sequence scores with CLIP image–text similarity to rank candidate continuations during beam search. |
 
 | File | Role |
 |---|---|
@@ -35,10 +41,6 @@ The benchmark runs used cached image and caption features. The COCO main result 
 
 See [benchmark reproduction](docs/REPRODUCTION.md) for dataset sources, checkpoint names, training commands, evaluation commands, and the expected scores.
 
-## Method references
+## Acknowledgments
 
-- The visual mapper is a checkpoint-compatible implementation of the visual-prefix architecture used in [ViECap](https://github.com/FeiElysia/ViECap).
-- Caption-bank projection adapts the support-memory projection in [DeCap](https://github.com/dhg-wei/DeCap).
-- The entity prompt uses the frequency rule described in [IFCap](https://aclanthology.org/2024.emnlp-main.1153/).
-- Image–text scoring during decoding is inspired by ITs in [MeaCap](https://openaccess.thecvf.com/content/CVPR2024/html/Zeng_MeaCap_Memory-Augmented_Zero-shot_Image_Captioning_CVPR_2024_paper.html).
-- CLIP is installed as an external dependency from [OpenAI CLIP](https://github.com/openai/CLIP).
+The visual mapper supports [ViECap](https://github.com/FeiElysia/ViECap) checkpoints. Caption-memory projection draws on [DeCap](https://github.com/dhg-wei/DeCap), the entity frequency rule comes from [IFCap](https://aclanthology.org/2024.emnlp-main.1153/), and image–text scoring during decoding draws on ITs from [MeaCap](https://openaccess.thecvf.com/content/CVPR2024/html/Zeng_MeaCap_Memory-Augmented_Zero-shot_Image_Captioning_CVPR_2024_paper.html). The encoders use [OpenAI CLIP](https://github.com/openai/CLIP).
