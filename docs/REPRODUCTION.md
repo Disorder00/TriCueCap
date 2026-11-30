@@ -13,7 +13,7 @@ The checkpoint records contain two state dictionaries named `model` and `project
 | MSVD test | `tricuecap-msvd.pt` | 670 videos with five sampled frames per video, EF 7 and 5 |
 | MSR-VTT test | `tricuecap-msrvtt.pt` | 2,990 videos with five sampled frames per video, EF 7 and 6 |
 
-The image experiments use the [Karpathy caption splits](https://cs.stanford.edu/people/karpathy/deepimagesent/). [MS COCO](https://cocodataset.org/#download) supplies the image files. The [IFCap v1.0 release](https://github.com/boreng0817/IFCap/releases/tag/v1.0) supplies the COCO EF frequency cache, NoCaps evaluation metadata, and the sampled frames and caption splits used for the video experiments. [NoCaps](https://nocaps.org/download) documents the validation data.
+The image experiments use the [Karpathy caption splits](https://cs.stanford.edu/people/karpathy/deepimagesent/). [MS COCO](https://cocodataset.org/#download) supplies the image files. 
 
 ## COCO main result
 
